@@ -1,0 +1,20 @@
+{
+  "name": "total",
+  "version": "1.0.0",
+  "description": "Combined frontend + backend deployment",
+  "main": "index.js",
+  "type": "commonjs",
+
+  "scripts": {
+    "build:frontend": "cd sairajakrishna-main && npm ci && npm run build",
+    "install:backend": "cd backend && npm ci",
+    "prepare:public": "mkdir -p backend/public && cp -R sairajakrishna-main/dist/. backend/public/",
+    "deploy": "npm run build:frontend && npm run install:backend && npm run prepare:public",
+    "start:prod": "cd backend && npm start",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
